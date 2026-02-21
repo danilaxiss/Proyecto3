@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quiz - Tests')}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: nav('tests')}"></header>
+
+<main class="page">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>Tests</h1>
+        <p>Selecciona un test</p>
+      </div>
+      <a class="btn" th:href="@{/}">Volver al inicio</a>
+    </div>
+
+    <div class="card">
+      <h2>Zona de tests (pendiente)</h2>
+      <p>Esta seccion se completara con el listado de pruebas.</p>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

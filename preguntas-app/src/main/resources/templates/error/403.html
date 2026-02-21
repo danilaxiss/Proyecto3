@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso Denegado')}"></head>
+<body>
+
+<main class="page" style="padding-top: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+  <div class="container" style="max-width: 600px; text-align: center;">
+    <div class="card" style="padding: 50px 40px;">
+      
+      <!-- Icono de advertencia -->
+      <div style="margin-bottom: 24px;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" style="color: #f59e0b; margin: 0 auto;">
+          <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" 
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1 style="font-size: 2.5rem; margin-bottom: 12px; color: var(--text);">403</h1>
+      <h2 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--text);">Acceso Denegado</h2>
+      
+      <p style="color: var(--text-soft); font-size: 1.1rem; line-height: 1.6; margin-bottom: 32px;">
+        no tienes permiso para acceder a esta pagina
+      </p>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a th:href="@{/home}" class="btn primary" style="min-width: 140px;">
+          Volver al Inicio
+        </a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+          <button type="submit" class="btn" style="min-width: 140px;">
+            Cerrar Sesión
+          </button>
+        </form>
+      </div>
+
+      <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);">
+        <p style="font-size: 0.875rem; color: var(--text-soft);">
+          Si crees que deberías tener acceso a esta página, contacta con el administrador.
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

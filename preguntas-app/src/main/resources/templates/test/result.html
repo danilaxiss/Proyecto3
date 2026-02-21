@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quiz - Resultado')}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: nav('tests')}"></header>
+
+<main class="page">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>Resultado del test</h1>
+        <p>Resumen final y revision de respuestas.</p>
+      </div>
+      <a class="btn" th:href="@{/}">Volver al inicio</a>
+    </div>
+
+    <div class="card result-summary">
+      <div class="result-score">
+        <div class="score-value" th:text="${#numbers.formatDecimal(result.notaSobre10, 1, 1)}"></div>
+        <div class="score-label">Nota sobre 10</div>
+      </div>
+      <div class="result-metrics">
+        <div><strong>Aciertos:</strong> <span th:text="${result.aciertos}"></span></div>
+        <div><strong>Fallos:</strong> <span th:text="${result.fallos}"></span></div>
+        <div><strong>Porcentaje:</strong> <span th:text="${#numbers.formatDecimal(result.porcentaje, 1, 1)}"></span>%</div>
+      </div>
+      <div class="result-actions">
+        <a class="btn primary" th:href="@{/test/restart}">Repetir</a>
+        <a class="btn" th:href="@{/}">Volver a Home</a>
+      </div>
+    </div>
+
+    <div class="result-list">
+      <div class="card result-item"
+           th:each="item : ${result.items}"
+           th:classappend="${item.correcta} ? ' result-item--ok' : ' result-item--bad'">
+        <div class="result-item__head">
+          <span class="result-item__title" th:text="${item.pregunta.enunciado}"></span>
+          <span class="result-item__badge" th:text="${item.correcta} ? 'Correcta' : 'Incorrecta'"></span>
+        </div>
+        <div class="result-item__body">
+          <div><strong>Tu respuesta:</strong> <span th:text="${item.respuestaUsuario}"></span></div>
+          <div><strong>Correcta:</strong> <span th:text="${item.respuestaCorrecta}"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <header class="app-header">
+      <div class="app-header__inner container">
+        <a class="app-brand" th:href="@{/}">
+          <span>Quiz</span>
+        </a>
+
+        <nav class="app-nav" id="primaryNav" aria-label="Navegacion principal">
+          <a class="app-nav__link" th:href="@{/}">Inicio</a>
+          <a class="app-nav__link" th:href="@{/temas}">Temas</a>
+          <div class="app-nav__item">
+            <span class="app-nav__link" style="cursor: default">Tests</span>
+            <div class="dropdown-menu">
+              <a th:href="@{/test}" class="dropdown-item">Personalizado</a>
+              <a th:href="@{/test/quick}" class="dropdown-item">Rápido (10)</a>
+            </div>
+          </div>
+          <a class="app-nav__link" th:href="@{/puntuacion}">Puntuación</a>
+          <a th:if="${isAdmin != null && isAdmin}" class="app-nav__link" th:href="@{/admin}">Admin</a>
+        </nav>
+
+        <div class="app-header__actions">
+          <a th:if="${isAdmin != null && isAdmin}" class="btn primary" th:href="@{/admin}">Admin</a>
+          <a th:if="${isAuthenticated == null || !isAuthenticated}" href="http://localhost:8080/login" class="btn primary">Iniciar sesión</a>
+          <span th:if="${isAuthenticated != null && isAuthenticated}" class="user-badge" th:text="${currentUsername}"></span>
+          <form th:if="${isAuthenticated != null && isAuthenticated}" th:action="@{/api/auth/logout}" method="post" style="display: inline">
+            <button type="submit" class="btn primary">Cerrar sesión</button>
+          </form>
+        </div>
+      </div>
+    </header>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quiz - Pregunta')}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: nav('tests')}"></header>
+
+<main class="page">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>Configurar test</h1>
+        <p>Selecciona tema, tipo y numero de preguntas para generar el test.</p>
+      </div>
+      <a class="btn" th:href="@{/}">Volver al inicio</a>
+    </div>
+
+    <div class="card test-card">
+      <div class="muted">Parametros recomendados: 10 preguntas, modo aleatorio.</div>
+
+      <div class="alert alert--error" th:if="${error}" th:text="${error}"></div>
+
+      <form class="test-form" method="post" th:action="@{/test/start}" th:object="${config}">
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+        <div class="field">
+          <label for="temaId">Tema</label>
+          <select id="temaId" th:field="*{temaId}">
+            <option value="">Todos</option>
+            <option th:each="tema : ${temas}" th:value="${tema.id}" th:text="${tema.nombre}"></option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" th:field="*{tipo}">
+            <option value="">Todos</option>
+            <option th:each="t : ${tipos.entrySet()}" th:value="${t.key}" th:text="${t.value}"></option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cantidad">Numero de preguntas</label>
+          <input id="cantidad" type="number" min="5" max="30" th:field="*{cantidad}" />
+        </div>
+
+        <div class="field">
+          <label for="modo">Modo</label>
+          <select id="modo" th:field="*{modo}">
+            <option value="ALEATORIO">Aleatorio</option>
+            <option value="SECUENCIA">Por secuencia</option>
+          </select>
+        </div>
+
+        <div class="test-actions">
+          <button class="btn primary" type="submit">Empezar test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

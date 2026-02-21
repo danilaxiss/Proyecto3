@@ -1,0 +1,112 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head
+    th:replace="~{fragments/layout :: head('Quiz - Pregunta')}"
+  ></head>
+
+  <body>
+    <header th:replace="~{fragments/layout :: nav('tests')}"></header>
+
+    <main class="page">
+      <div class="container">
+        <div class="card question-card">
+          <div class="question-head">
+            <div class="question-meta">
+              <span
+                class="question-count"
+                th:text="'Pregunta ' + ${actual} + ' de ' + ${total}"
+              ></span>
+              <span
+                class="question-type"
+                th:text="${pregunta.tipoVista}"
+              ></span>
+            </div>
+            <div class="progress">
+              <div
+                class="progress__bar"
+                th:style="'width: ' + ${progreso} + '%'"
+              ></div>
+            </div>
+          </div>
+
+          <h2 class="question-title" th:text="${pregunta.enunciado}"></h2>
+
+          <form class="question-form" method="post" th:action="@{/test/answer}">
+            <input
+              type="hidden"
+              th:if="${_csrf != null}"
+              th:name="${_csrf.parameterName}"
+              th:value="${_csrf.token}"
+            />
+            <input type="hidden" name="preguntaId" th:value="${pregunta.id}" />
+
+            <div
+              class="option-list"
+              th:if="${pregunta instanceof T(com.app.entity.PreguntaVerdaderoFalso)}"
+            >
+              <label class="option-item">
+                <input
+                  type="radio"
+                  name="respuestaVF"
+                  value="true"
+                  th:checked="${respuesta != null and respuesta.respuestaVF != null and respuesta.respuestaVF}"
+                />
+                <span class="option-text">Verdadero</span>
+              </label>
+              <label class="option-item">
+                <input
+                  type="radio"
+                  name="respuestaVF"
+                  value="false"
+                  th:checked="${respuesta != null and respuesta.respuestaVF != null and !respuesta.respuestaVF}"
+                />
+                <span class="option-text">Falso</span>
+              </label>
+            </div>
+
+            <div
+              class="option-list"
+              th:if="${pregunta instanceof T(com.app.entity.PreguntaSeleccionUnica)}"
+            >
+              <label class="option-item" th:each="op : ${pregunta.opciones}">
+                <input
+                  type="radio"
+                  name="opcionId"
+                  th:value="${op.id}"
+                  th:checked="${respuesta != null and respuesta.opcionId != null and respuesta.opcionId == op.id}"
+                />
+                <span class="option-text" th:text="${op.texto}"></span>
+              </label>
+            </div>
+
+            <div
+              class="option-list"
+              th:if="${pregunta instanceof T(com.app.entity.PreguntaSeleccionMultiple)}"
+            >
+              <label class="option-item" th:each="op : ${pregunta.opciones}">
+                <input
+                  type="checkbox"
+                  name="opcionIds"
+                  th:value="${op.id}"
+                  th:checked="${respuesta != null and respuesta.opcionIds != null and respuesta.opcionIds.contains(op.id)}"
+                />
+                <span class="option-text" th:text="${op.texto}"></span>
+              </label>
+            </div>
+
+            <div class="question-actions">
+              <button
+                class="btn primary"
+                type="submit"
+                th:text="${esUltima} ? 'Finalizar' : 'Siguiente'"
+              ></button>
+              <a class="btn" th:href="@{/test/exit}">Salir</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </body>
+</html>

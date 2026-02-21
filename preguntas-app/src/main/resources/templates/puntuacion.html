@@ -1,0 +1,74 @@
+<head th:replace="~{fragments/layout :: head('Quiz - Puntuación')}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: nav('puntuacion')}"></header>
+
+<main class="page">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>Mi Puntuación</h1>
+        <p>Resumen de tus resultados en los tests, <strong th:text="${username}">usuario</strong>.</p>
+      </div>
+      <a class="btn" th:href="@{/test}">Realizar Test</a>
+    </div>
+
+    <!-- Score summary card -->
+    <div class="card test-card" style="text-align:center; margin-bottom:2rem;">
+      <div th:if="${totalTests > 0}">
+        <div style="margin-bottom:1rem;">
+          <span style="font-size:3.5rem; font-weight:700;"
+                th:style="'font-size:3.5rem; font-weight:700; color:' + (${puntuacionMedia >= 70} ? '#2ecc71' : (${puntuacionMedia >= 50} ? '#f39c12' : '#e74c3c'))"
+                th:text="${puntuacionMedia + '%'}">0%</span>
+        </div>
+        <div class="muted" style="font-size:1.1rem;">Puntuación media</div>
+        <div class="muted" style="margin-top:0.5rem;">
+          Tests realizados: <strong th:text="${totalTests}">0</strong>
+        </div>
+      </div>
+      <div th:if="${totalTests == 0}">
+        <p class="muted" style="font-size:1.1rem; padding:2rem 0;">
+          Aún no has realizado ningún test. ¡Empieza uno ahora!
+        </p>
+        <a class="btn primary" th:href="@{/test}">Empezar mi primer test</a>
+      </div>
+    </div>
+
+    <!-- History table -->
+    <div th:if="${totalTests > 0}">
+      <h2 style="margin-bottom:1rem;">Historial de tests</h2>
+      <div class="card">
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border,#333);">
+              <th style="text-align:left; padding:0.75rem 1rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px;">Fecha</th>
+              <th style="text-align:left; padding:0.75rem 1rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px;">Tipo</th>
+              <th style="text-align:center; padding:0.75rem 1rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px;">Resultado</th>
+              <th style="text-align:center; padding:0.75rem 1rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px;">Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="r : ${historial}" style="border-bottom:1px solid var(--border,#222);">
+              <td style="padding:0.75rem 1rem;" th:text="${#temporals.format(r.testDate, 'dd/MM/yyyy HH:mm')}">01/01/2026</td>
+              <td style="padding:0.75rem 1rem;">
+                <span class="tag" th:text="${r.testType == 'VERDADERO_FALSO' ? 'V/F' : (r.testType == 'SELECCION_UNICA' ? 'Única' : (r.testType == 'SELECCION_MULTIPLE' ? 'Múltiple' : 'Mixto'))}">Tipo</span>
+              </td>
+              <td style="padding:0.75rem 1rem; text-align:center;">
+                <span th:text="${r.correctAnswers}">0</span> / <span th:text="${r.totalQuestions}">0</span>
+              </td>
+              <td style="padding:0.75rem 1rem; text-align:center;">
+                <strong th:style="'color:' + (${r.score >= 70} ? '#2ecc71' : (${r.score >= 50} ? '#f39c12' : '#e74c3c'))"
+                        th:text="${#numbers.formatDecimal(r.score, 1, 0) + '%'}">0%</strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

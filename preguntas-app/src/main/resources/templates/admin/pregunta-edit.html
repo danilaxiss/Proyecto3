@@ -1,0 +1,172 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Editar Pregunta')}"></head>
+  <body>
+    <header th:replace="~{fragments/layout :: nav('admin')}"></header>
+
+    <main class="page">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h1>Editar Pregunta</h1>
+            <p>Modifica los datos de la pregunta.</p>
+          </div>
+          <a class="btn" th:href="@{/admin}">Cancelar</a>
+        </div>
+
+        <!-- Mensajes de error -->
+        <div
+          th:if="${error}"
+          style="
+            background-color: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            color: #e74c3c;
+          "
+        >
+          <span th:text="${error}"></span>
+        </div>
+
+        <!-- Formulario de edición -->
+        <div class="card">
+          <form
+            method="post"
+            th:action="@{/admin/preguntas/actualizar/{id}(id=${pregunta.id})}"
+            style="display: grid; gap: 20px; max-width: 800px"
+          >
+            <div class="field">
+              <label for="enunciado">Enunciado</label>
+              <textarea
+                id="enunciado"
+                name="enunciado"
+                rows="3"
+                required
+                th:text="${pregunta.enunciado}"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="tipo">Tipo</label>
+              <select id="tipo" name="tipo" required>
+                <option value="VERDADERO_FALSO" th:selected="${tipoPregunta == 'VERDADERO_FALSO'}">Verdadero / Falso</option>
+                <option value="SELECCION_UNICA" th:selected="${tipoPregunta == 'SELECCION_UNICA'}">Selección Única</option>
+                <option value="SELECCION_MULTIPLE" th:selected="${tipoPregunta == 'SELECCION_MULTIPLE'}">Selección Múltiple</option>
+              </select>
+              <small class="muted">Nota: Cambiar el tipo reseteará las opciones/respuestas.</small>
+            </div>
+
+            <div class="field">
+              <label for="temaId">Tema</label>
+              <select id="temaId" name="temaId">
+                <option value="">Sin tema</option>
+                <option
+                  th:each="tema : ${temas}"
+                  th:value="${tema.id}"
+                  th:text="${tema.nombre}"
+                  th:selected="${pregunta.tema != null && pregunta.tema.id == tema.id}"
+                ></option>
+              </select>
+            </div>
+
+            <!-- Opciones según el tipo de pregunta -->
+            <div th:if="${tipoPregunta == 'VERDADERO_FALSO'}">
+              <label>Respuesta Correcta:</label>
+              <div style="display: flex; gap: 12px; margin-top: 8px">
+                <label style="display: flex; align-items: center; gap: 8px">
+                  <input
+                    type="radio"
+                    name="respuestaVF"
+                    value="true"
+                    th:checked="${pregunta.correcta}"
+                  />
+                  Verdadero
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px">
+                  <input
+                    type="radio"
+                    name="respuestaVF"
+                    value="false"
+                    th:checked="${!pregunta.correcta}"
+                  />
+                  Falso
+                </label>
+              </div>
+            </div>
+
+            <div
+              th:if="${tipoPregunta == 'SELECCION_UNICA'}"
+              style="display: grid; gap: 12px"
+            >
+              <label>Opciones:</label>
+              <div
+                th:each="opcion, iter : ${pregunta.opciones}"
+                style="display: flex; gap: 8px; align-items: center"
+              >
+                <input
+                  type="text"
+                  name="opcionTexto"
+                  th:value="${opcion.texto}"
+                  required
+                  style="flex: 1"
+                />
+                <label
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    white-space: nowrap;
+                  "
+                >
+                  <input
+                    type="radio"
+                    name="opcionCorrecta"
+                    th:value="${iter.index}"
+                    th:checked="${iter.index == pregunta.correctaIndex}"
+                  />
+                  Correcta
+                </label>
+              </div>
+            </div>
+
+            <div
+              th:if="${tipoPregunta == 'SELECCION_MULTIPLE'}"
+              style="display: grid; gap: 12px"
+            >
+              <label>Opciones (marca las correctas):</label>
+              <div
+                th:each="opcion, iter : ${pregunta.opciones}"
+                style="display: flex; gap: 8px; align-items: center"
+              >
+                <input
+                  type="text"
+                  name="opcionTexto"
+                  th:value="${opcion.texto}"
+                  required
+                  style="flex: 1"
+                />
+                <label style="display: flex; align-items: center; gap: 8px">
+                  <input
+                    type="checkbox"
+                    name="opcionCorrectaMultiple"
+                    th:value="${iter.index}"
+                    th:checked="${pregunta.correctas.contains(iter.index)}"
+                  />
+                  Correcta
+                </label>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 12px">
+              <button type="submit" class="btn primary">Guardar Cambios</button>
+              <a th:href="@{/admin}" class="btn">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </body>
+</html>

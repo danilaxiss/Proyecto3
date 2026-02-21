@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Preguntas</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>Listado de preguntas</h1>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Enunciado</th>
+      <th>Tema</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr th:each="p : ${preguntas}">
+      <td th:text="${p.id}">1</td>
+      <td th:text="${p.enunciado}">Enunciado</td>
+      <td th:text="${p.tema != null ? p.tema.nombre : '-'}">Tema</td>
+      <td th:text="${p.tipo}">Tipo</td>
+    </tr>
+
+    <!-- si no hay preguntas -->
+    <tr th:if="${#lists.isEmpty(preguntas)}">
+      <td colspan="4">No hay preguntas todavía.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

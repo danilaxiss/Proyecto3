@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quiz - Inicio')}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: nav('home')}"></header>
+
+<main class="page">
+  <div class="container">
+
+    <!-- Page title -->
+    <div class="page-header" style="text-align:center; align-items:center; flex-direction:column; gap:0.5rem; margin-bottom:2.5rem;">
+      <h1 class="title" style="font-size:2rem;">Bienvenido a Quiz</h1>
+      <p class="muted" style="max-width:500px; margin:0 auto;">
+        Pon a prueba tus conocimientos con unos quizs rapidos o a tu manera.
+      </p>
+    </div>
+
+    <!-- General cards for all users (auth required for action) -->
+    <div style="margin-bottom:2rem;">
+      <h2 style="font-size:1rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem; opacity:0.6;">Tests</h2>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+
+        <!-- Test rápido -->
+        <div class="card" style="position:relative;">
+          <div class="card-title" style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:1.5rem;">⏱️</span> Test Rápido
+          </div>
+          <p class="card-sub">
+            10 preguntas aleatorias de todos los temas. ¡Empieza ya!
+          </p>
+          <div class="card-foot" style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tag">10 preguntas</span>
+            <form method="post" th:action="@{/test/start}" style="margin:0;">
+              <input type="hidden" name="cantidad" value="10" />
+              <input type="hidden" name="modo" value="ALEATORIO" />
+              <button type="submit" class="btn primary" style="padding:6px 16px; font-size:0.85rem;">Empezar</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Test personalizado -->
+        <a class="card-link" th:href="@{/test}">
+          <div class="card" style="cursor:pointer; transition:transform .15s, box-shadow .15s;">
+            <div class="card-title" style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:1.5rem;">✏️</span> Test Personalizado
+            </div>
+            <p class="card-sub">
+              Elige tema, tipo de preguntas, cantidad y modo de evaluación.
+            </p>
+            <div class="card-foot">
+              <span class="tag">Configurable</span>
+              <span class="tag">5-30 preguntas</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Puntuación -->
+        <a class="card-link" th:href="@{/puntuacion}">
+          <div class="card" style="cursor:pointer; transition:transform .15s, box-shadow .15s;">
+            <div class="card-title" style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:1.5rem;">📊</span> Mi Puntuación
+            </div>
+            <p class="card-sub">
+              Consulta tu nota media y el historial de tests realizados.
+            </p>
+            <div class="card-foot">
+              <span class="tag">Estadísticas</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Admin-only cards -->
+    <div th:if="${isAdmin != null && isAdmin}" style="margin-bottom:2rem;">
+      <h2 style="font-size:1rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem; opacity:0.6;">Administración</h2>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+
+        <!-- Gestión -->
+        <a class="card-link" th:href="@{/admin}">
+          <div class="card" style="cursor:pointer; transition:transform .15s, box-shadow .15s;">
+            <div class="card-title" style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:1.5rem;">⚙️</span> Gestión
+            </div>
+            <p class="card-sub">
+              Administra preguntas, temas y usuarios del sistema.
+            </p>
+            <div class="card-foot">
+              <span class="tag primary">Admin</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Gestión de usuarios -->
+        <a class="card-link" th:href="@{/admin/users}">
+          <div class="card" style="cursor:pointer; transition:transform .15s, box-shadow .15s;">
+            <div class="card-title" style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:1.5rem;">👥</span> Gestión de Usuarios
+            </div>
+            <p class="card-sub">
+              Crear, editar y gestionar cuentas de usuario.
+            </p>
+            <div class="card-foot">
+              <span class="tag primary">Admin</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Importar preguntas -->
+        <a class="card-link" th:href="@{/admin/importar}">
+          <div class="card" style="cursor:pointer; transition:transform .15s, box-shadow .15s;">
+            <div class="card-title" style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:1.5rem;">⬇️</span> Importar Preguntas
+            </div>
+            <p class="card-sub">
+              Sube un archivo para importar preguntas a la base de datos.
+            </p>
+            <div class="card-foot">
+              <span class="tag primary">Admin</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    </div>
+
+
+
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

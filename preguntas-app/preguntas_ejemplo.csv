@@ -1,0 +1,7 @@
+TIPO;TEMA;ENUNCIADO;CORRECTA;OPCION1;OPCION2;OPCION3;OPCION4
+VERDADERO_FALSO;Ciencias;El agua hierve a 100 grados Celsius a nivel del mar;true
+SELECCION_UNICA;Geografía;¿Cuál es la capital de Francia?;0;París;Londres;Berlín;Madrid
+SELECCION_MULTIPLE;Deportes;¿Qué deportes se juegan con pelota?;0,2;Fútbol;Natación;Baloncesto;Atletismo
+SELECCION_UNICA;Historia;¿En qué año llegó Colón a América?;1;1490;1492;1500;1488
+VERDADERO_FALSO;Tecnología;Java es un lenguaje de programación puramente interpretado;false
+SELECCION_UNICA;Programación;¿Qué significa HTML?;2;Hyper Text Pre Processor;High Technical Modern Language;Hyper Text Markup Language;Home Tool Markup Language

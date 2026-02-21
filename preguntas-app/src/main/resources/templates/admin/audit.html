@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Auditoría - Admin</title>
+</head>
+<body>
+<section>
+    <div class="page-header" style="margin-bottom: 2rem;">
+        <div>
+            <h1>Auditoría de Acciones (NoSQL - MongoDB)</h1>
+            <p style="color: var(--text-soft);">Registro de acciones administrativas almacenadas en MongoDB.</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <a class="btn" th:href="@{/admin}">Volver al Panel</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+                <th>Entidad</th>
+                <th>ID Entidad</th>
+                <th>Detalles</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="log : ${logs}">
+                <td th:text="${#temporals.format(log.timestamp, 'dd/MM/yyyy HH:mm:ss')}">01/01/2024</td>
+                <td th:text="${log.username}">admin</td>
+                <td>
+                    <span th:class="${'badge ' + (log.action == 'CREAR' ? 'success' : (log.action == 'ELIMINAR' ? 'danger' : 'warning'))}"
+                          th:text="${log.action}">ACCION</span>
+                </td>
+                <td th:text="${log.entityType}">PREGUNTA</td>
+                <td th:text="${log.entityId}">123</td>
+                <td th:text="${log.details}" style="font-size: 0.9rem; color: var(--text-soft);">Detalles...</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(logs)}">
+                <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-soft);">
+                    No hay registros de auditoría almacenados en MongoDB.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

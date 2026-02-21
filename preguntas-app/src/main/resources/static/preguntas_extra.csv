@@ -1,0 +1,31 @@
+TIPO;TEMA;ENUNCIADO;CORRECTA;OPCION1;OPCION2;OPCION3;OPCION4
+VERDADERO_FALSO;Java;La clase Object es la superclase de todas las clases en Java;true
+VERDADERO_FALSO;Java;En Java se pueden declarar métodos dentro de una interfaz con cuerpo usando default;true
+VERDADERO_FALSO;Java;El operador == compara el contenido de dos objetos String;false
+SELECCION_UNICA;Java;¿Qué patrón de diseño implementa la clase Runtime de Java?;1;Factory;Singleton;Observer;Strategy
+SELECCION_UNICA;Java;¿Qué excepción se lanza al acceder a un índice inválido de un array?;0;ArrayIndexOutOfBoundsException;NullPointerException;ClassCastException;IllegalArgumentException
+SELECCION_MULTIPLE;Java;¿Cuáles son interfaces funcionales de Java?;0,1,3;Predicate;Function;ArrayList;Consumer
+SELECCION_MULTIPLE;Java;¿Cuáles son características de una clase abstracta en Java?;0,2;No se puede instanciar directamente;Todos sus métodos deben ser abstractos;Puede tener constructores;No puede tener atributos
+VERDADERO_FALSO;Java;El bloque finally se ejecuta siempre después de try-catch;true
+SELECCION_UNICA;Java;¿Qué estructura de datos Java implementa una cola FIFO?;2;Stack;ArrayList;LinkedList;TreeMap
+SELECCION_UNICA;Java;¿Cuál es la palabra clave para definir una constante en Java?;1;static;final;const;immutable
+VERDADERO_FALSO;Spring Boot;Spring Boot Actuator proporciona endpoints de monitorización;true
+VERDADERO_FALSO;Spring Boot;@Transactional solo funciona en métodos públicos por defecto;true
+VERDADERO_FALSO;Spring Boot;Spring Boot requiere un archivo web.xml para configurar servlets;false
+SELECCION_UNICA;Spring Boot;¿Qué anotación se usa para mapear peticiones GET en Spring?;2;@PostMapping;@PutMapping;@GetMapping;@RequestMapping
+SELECCION_UNICA;Spring Boot;¿Qué servidor embebido usa Spring Boot por defecto?;0;Tomcat;Jetty;Undertow;GlassFish
+SELECCION_MULTIPLE;Spring Boot;¿Cuáles son scopes válidos de un bean en Spring?;0,1,2;singleton;prototype;request;static
+SELECCION_MULTIPLE;Spring Boot;¿Qué anotaciones se usan para validación en Spring?;0,2,3;@NotNull;@Column;@Size;@Email
+VERDADERO_FALSO;Spring Boot;Spring Data JPA genera automáticamente consultas a partir del nombre del método;true
+SELECCION_UNICA;Spring Boot;¿Qué anotación define un bean de configuración en Spring?;1;@Component;@Bean;@Service;@Autowired
+SELECCION_UNICA;Spring Boot;¿Qué propiedad configura el puerto del servidor en Spring Boot?;0;server.port;app.port;spring.port;http.port
+VERDADERO_FALSO;Bases de Datos;Las vistas en SQL almacenan datos físicamente en disco;false
+VERDADERO_FALSO;Bases de Datos;Un índice en una base de datos acelera las consultas de lectura;true
+VERDADERO_FALSO;Bases de Datos;En una relación 1:N la clave foránea va en la tabla del lado N;true
+SELECCION_UNICA;Bases de Datos;¿Qué tipo de dato SQL se usa para cadenas de longitud variable?;1;CHAR;VARCHAR;TEXT;BLOB
+SELECCION_UNICA;Bases de Datos;¿Qué función SQL cuenta el número de filas?;2;SUM();AVG();COUNT();MAX()
+SELECCION_MULTIPLE;Bases de Datos;¿Cuáles son propiedades ACID de las transacciones?;0,1,2,3;Atomicidad;Consistencia;Aislamiento;Durabilidad
+SELECCION_MULTIPLE;Bases de Datos;¿Cuáles son tipos de índices en bases de datos?;0,1;B-Tree;Hash;FIFO;Stack
+VERDADERO_FALSO;Bases de Datos;La normalización reduce la redundancia de datos;true
+SELECCION_UNICA;Bases de Datos;¿Qué comando SQL se usa para modificar la estructura de una tabla?;2;UPDATE;INSERT;ALTER TABLE;DROP TABLE
+SELECCION_UNICA;Bases de Datos;¿Qué cláusula SQL agrupa los resultados?;1;ORDER BY;GROUP BY;HAVING;LIMIT

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "PreguntasAppApplication",
+      "request": "launch",
+      "mainClass": "com.app.PreguntasAppApplication"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-PreguntasAppApplication",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/preguntas-app",
+      "mainClass": "com.app.PreguntasAppApplication",
+      "projectName": "preguntas-app",
+      "args": "",
+      "envFile": "${workspaceFolder}/preguntas-app/.env"
+    }
+  ]
+}

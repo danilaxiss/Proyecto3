@@ -1,0 +1,119 @@
+﻿<head th:replace="~{fragments/layout :: head('Quiz - Admin')}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: nav('admin')}"></header>
+
+<main class="page">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>Listado de preguntas</h1>
+        <p>Administra el banco de preguntas por tipo y tema.</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a class="btn primary" th:href="@{/admin/importar}">Importar Preguntas</a>
+        <form th:action="@{/admin/preguntas/eliminar-todas}" method="post"
+                onsubmit="return confirm('¿Estás seguro de eliminar TODAS las preguntas? Esta acción no se puede deshacer.');">
+            <button type="submit" class="btn" style="background-color: #e74c3c; color: white;">Borrar Todas</button>
+          </form>
+        <a class="btn primary" th:href="@{/admin/users}">Gestionar Usuarios</a>
+        <a class="btn" th:href="@{/}">Volver al inicio</a>
+      </div>
+    </div>
+
+    <!-- Mensajes de éxito/error -->
+    <div th:if="${success}" style="background-color: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; color: #2ecc71;">
+      <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" style="background-color: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; color: #e74c3c;">
+      <span th:text="${error}"></span>
+    </div>
+
+    <form class="filters card" method="get" th:action="@{/admin}">
+      <div class="field">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+          <option value="" th:selected="${tipo == null}">Todos</option>
+          <option th:each="t : ${tipos.entrySet()}" th:value="${t.key}" th:text="${t.value}" th:selected="${t.key == tipo}"></option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="temaId">Tema</label>
+        <select id="temaId" name="temaId">
+          <option value="" th:selected="${temaId == null}">Todos</option>
+          <option th:each="tema : ${temas}" th:value="${tema.id}" th:text="${tema.nombre}" th:selected="${temaId != null and temaId == tema.id}"></option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="size">Tamano</label>
+        <select id="size" name="size">
+          <option th:value="5" th:selected="${size == 5}">5</option>
+          <option th:value="10" th:selected="${size == 10}">10</option>
+          <option th:value="20" th:selected="${size == 20}">20</option>
+        </select>
+      </div>
+      <div class="filters__actions">
+        <button class="btn primary" type="submit">Aplicar</button>
+        <a class="btn" th:href="@{/admin}">Limpiar</a>
+      </div>
+    </form>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Enunciado</th>
+            <th>Tipo</th>
+            <th>Tema</th>
+            <th style="width: 120px;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(preguntas)}">
+            <td colspan="5">No hay resultados.</td>
+          </tr>
+          <tr th:each="p : ${preguntas}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.enunciado}"></td>
+            <td th:text="${p.tipoVista}"></td>
+            <td th:text="${p.tema != null ? p.tema.nombre : '-'}"></td>
+            <td>
+              <div style="display: flex; gap: 8px;">
+                <a th:href="@{/admin/preguntas/editar/{id}(id=${p.id})}" class="btn" style="padding: 6px 12px; font-size: 12px; background-color: #3498db; color: white;">Editar</a>
+                <form method="post" th:action="@{/admin/preguntas/eliminar/{id}(id=${p.id})}" 
+                      style="display: inline;" 
+                      onsubmit="return confirm('¿Estás seguro de eliminar esta pregunta?');">
+                  <button type="submit" class="btn" style="padding: 6px 12px; font-size: 12px; background-color: #e74c3c; color: white;">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" th:if="${page.totalPages > 1}">
+      <a class="page-link" th:classappend="${page.first} ? ' disabled' : ''"
+         th:href="@{/admin(page=${page.number-1}, size=${page.size}, tipo=${tipo}, temaId=${temaId})}">
+        Anterior
+      </a>
+
+      <a class="page-link"
+         th:each="i : ${#numbers.sequence(0, page.totalPages-1)}"
+         th:classappend="${i == page.number} ? ' active' : ''"
+         th:href="@{/admin(page=${i}, size=${page.size}, tipo=${tipo}, temaId=${temaId})}"
+         th:text="${i + 1}">
+      </a>
+
+      <a class="page-link" th:classappend="${page.last} ? ' disabled' : ''"
+         th:href="@{/admin(page=${page.number+1}, size=${page.size}, tipo=${tipo}, temaId=${temaId})}">
+        Siguiente
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
